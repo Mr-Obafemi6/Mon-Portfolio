@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   FiArrowRight,
+  FiBookOpen,
   FiChevronDown,
   FiFileText,
   FiMail,
@@ -17,6 +18,7 @@ import TechIcon from '../components/TechIcon'
 import AddressMap from '../components/AddressMap'
 import { heroBadges, profile, services, stats, technologies } from '../data/site'
 import { projects } from '../data/projects'
+import { publishedDocs } from '../data/docs'
 import { asset } from '../lib/assets'
 import { btn, cn } from '../lib/styles'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -243,6 +245,65 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl glass p-6 sm:p-8 lg:p-10">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-400/10"
+            />
+            <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div>
+                <SectionHeading
+                  kicker="03 / Apprentissage"
+                  title="J’écris ce que j’apprends."
+                  intro="Des livres courts et concrets sur Docker, GitHub, Laravel et d’autres sujets : mes notes de terrain, pour aider celles et ceux qui démarrent à gagner du temps."
+                />
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link to="/apprentissage" className={btn('primary', 'md')}>
+                    <FiBookOpen aria-hidden="true" />
+                    Ouvrir mes livres
+                  </Link>
+                  <Link
+                    to={`/apprentissage/${publishedDocs[0].slug}`}
+                    className={btn('outline', 'md')}
+                  >
+                    Lire « Docker »
+                    <FiArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <ul className="grid gap-3">
+                {publishedDocs.map((doc) => (
+                  <li key={doc.slug}>
+                    <Link
+                      to={`/apprentissage/${doc.slug}`}
+                      className="group flex items-center gap-3 rounded-2xl bg-white/55 p-3 ring-1 ring-black/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/80 dark:bg-white/5 dark:ring-white/5 dark:hover:bg-white/10"
+                    >
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/80 text-xl shadow-sm dark:bg-white/10">
+                        <TechIcon name={doc.icon} colored />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold text-gray-900 dark:text-white">
+                          {doc.title}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-gray-500 dark:text-gray-400">
+                          {doc.chaptersCount} chapitres · {doc.minutes} min
+                        </span>
+                      </span>
+                      <FiArrowRight
+                        aria-hidden="true"
+                        className="ml-auto shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-700 dark:group-hover:text-blue-300"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-5 pb-4 sm:px-8">

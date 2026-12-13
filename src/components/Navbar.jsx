@@ -38,18 +38,20 @@ export default function Navbar() {
     const list = listRef.current
     if (!list) return
     const active = list.querySelector('[aria-current="page"]')
-    if (!active) {
-      setPill((current) => ({ ...current, ready: false }))
-      return
-    }
-    if (!active.offsetWidth) return
+    // Pas de page active (ou pas encore mesurable) : on garde l'état précédent
+    // pour éviter que la pastille disparaisse pendant une transition.
+    if (!active || !active.offsetWidth) return
     setPill({ left: active.offsetLeft, width: active.offsetWidth, ready: true })
   }, [])
 
   useLayoutEffect(() => {
     measurePill()
     const frame = window.requestAnimationFrame(measurePill)
-    return () => window.cancelAnimationFrame(frame)
+    const settle = window.setTimeout(measurePill, 260)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
+    }
   }, [measurePill, pathname, scrolled, open])
 
   useEffect(() => {
@@ -107,7 +109,7 @@ export default function Navbar() {
                     end={link.end}
                     className={({ isActive }) =>
                       cn(
-                        'relative z-10 inline-flex items-center rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-tight transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b1f4d] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-[#60a5fa] dark:focus-visible:ring-offset-night',
+                        'relative z-10 inline-flex items-center rounded-full px-3 py-2 text-[13px] font-semibold tracking-tight transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b1f4d] focus-visible:ring-offset-2 focus-visible:ring-offset-white xl:px-3.5 dark:focus-visible:ring-[#60a5fa] dark:focus-visible:ring-offset-night',
                         isActive
                           ? 'text-white dark:text-[#040c1c]'
                           : 'text-gray-600 hover:-translate-y-px hover:text-[#0b1f4d] dark:text-gray-300 dark:hover:text-[#60a5fa]',
@@ -123,7 +125,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link to="/contact" className={cn(btn('primary', 'sm'), 'hidden md:inline-flex')}>
+            <Link to="/contact" className={cn(btn('primary', 'sm'), 'hidden xl:inline-flex')}>
               Me contacter
             </Link>
             <button

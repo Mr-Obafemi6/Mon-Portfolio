@@ -12,7 +12,7 @@ import {
   DiSymfony,
   DiVisualstudio,
 } from 'react-icons/di'
-import { SiCplusplus, SiDiagramsdotnet, SiLaragon, SiPhpmyadmin, SiReact, SiSharp, SiTailwindcss, SiVite, SiXampp } from 'react-icons/si'
+import { SiCplusplus, SiDiagramsdotnet, SiDocker, SiLaragon, SiPhpmyadmin, SiReact, SiSharp, SiTailwindcss, SiVite, SiXampp } from 'react-icons/si'
 import { TbBrandReactNative, TbDatabaseCog } from 'react-icons/tb'
 import { cn } from '../lib/styles'
 
@@ -24,6 +24,7 @@ const icons = {
   mysql: DiMysql,
   git: DiGit,
   github: DiGithubBadge,
+  docker: SiDocker,
   laravel: DiLaravel,
   symfony: DiSymfony,
   react: SiReact,
@@ -50,6 +51,7 @@ const colors = {
   mysql: '#4479a1',
   git: '#f05032',
   github: 'currentColor',
+  docker: '#2496ed',
   laravel: '#ff2d20',
   symfony: 'currentColor',
   react: '#61dafb',

@@ -448,6 +448,110 @@
   .maplibregl-ctrl-bottom-right {
     display: none !important;
   }
+
+  /* --- Bibliothèque « Mon apprentissage » --- */
+  .doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #374151;
+  }
+
+  .doc-body p {
+    margin: 0;
+  }
+
+  .doc-body ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.15rem 0;
+  }
+
+  .doc-body li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .doc-body li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.62em;
+    height: 0.4rem;
+    width: 0.4rem;
+    border-radius: 999px;
+    background: #0b1f4d;
+  }
+
+  .doc-subtitle {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .doc-note {
+    border-radius: 0.75rem;
+    border: 1px solid rgb(11 31 77 / 0.14);
+    border-left: 3px solid #0b1f4d;
+    background: rgb(11 31 77 / 0.05);
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    color: #1f2937;
+  }
+
+  .doc-code-wrap {
+    position: relative;
+  }
+
+  .doc-code-lang {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.85rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(147 197 253 / 0.75);
+  }
+
+  .doc-code {
+    overflow-x: auto;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(11 31 77 / 0.45);
+    background: #081736;
+    padding: 1.7rem 1.1rem 1.05rem;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #dbeafe;
+    tab-size: 2;
+  }
+
+  [data-theme="dark"] .doc-body {
+    color: #d1d5db;
+  }
+
+  [data-theme="dark"] .doc-subtitle {
+    color: #f9fafb;
+  }
+
+  [data-theme="dark"] .doc-body li::before {
+    background: #60a5fa;
+  }
+
+  [data-theme="dark"] .doc-note {
+    border-color: rgb(96 165 250 / 0.18);
+    border-left-color: #60a5fa;
+    background: rgb(96 165 250 / 0.1);
+    color: #e5e7eb;
+  }
+
+  [data-theme="dark"] .doc-code {
+    border-color: rgb(96 165 250 / 0.3);
+  }
 }
 
 @media print {

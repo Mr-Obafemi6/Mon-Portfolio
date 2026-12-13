@@ -34,6 +34,7 @@ export const navLinks = [
   { to: '/expertise', label: 'Expertise' },
   { to: '/realisations', label: 'Réalisations' },
   { to: '/parcours', label: 'Parcours' },
+  { to: '/apprentissage', label: 'Apprentissage' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -48,6 +49,7 @@ export const heroBadges = [
   { label: 'MySQL', tech: 'mysql' },
   { label: 'Git', tech: 'git' },
   { label: 'GitHub', tech: 'github' },
+  { label: 'Docker', tech: 'docker' },
   { label: 'PWA', tech: 'pwa' },
   { label: 'React Native · apprentissage', tech: 'react-native' },
   { label: 'Symfony · apprentissage', tech: 'symfony' },
@@ -146,6 +148,11 @@ export const techGroups = [
     items: [
       { name: 'Git', key: 'git', description: 'Gestion des versions.' },
       { name: 'GitHub', key: 'github', description: 'Dépôts et collaboration.' },
+      {
+        name: 'Docker',
+        key: 'docker',
+        description: 'Conteneurisation et environnements reproductibles.',
+      },
       { name: 'VS Code', key: 'vscode', description: 'Éditeur de code.' },
       { name: 'Photoshop', key: 'photoshop', description: 'Retouche d’images et création de visuels.' },
     ],

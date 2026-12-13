@@ -6,6 +6,8 @@ import Cv from './pages/Cv'
 import Expertise from './pages/Expertise'
 import Home from './pages/Home'
 import Journey from './pages/Journey'
+import Learning from './pages/Learning'
+import LearningDoc from './pages/LearningDoc'
 import NotFound from './pages/NotFound'
 import Projects from './pages/Projects'
 import ProjectsFull from './pages/ProjectsFull'
@@ -21,6 +23,8 @@ export default function App() {
         <Route path="realisations/tous" element={<ProjectsFull />} />
         <Route path="parcours" element={<Journey />} />
         <Route path="parcours/cv" element={<Cv />} />
+        <Route path="apprentissage" element={<Learning />} />
+        <Route path="apprentissage/:slug" element={<LearningDoc />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>
