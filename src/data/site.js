@@ -7,7 +7,7 @@ export const profile = {
   email: 'gerardtchalla6@gmail.com',
   phone: '+228 91 18 66 37',
   phoneRaw: '+22891186637',
-  phoneAlt: '+228 97 89 50 09',
+  phoneAlt: '+228 91 18 66 37 ',
   phoneAltRaw: '+22897895009',
   location: 'Lomé, Togo',
   github: 'https://github.com/Mr-Obafemi6',

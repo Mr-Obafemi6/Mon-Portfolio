@@ -5,7 +5,7 @@ export default function PageHeader({ kicker, title, intro, children }) {
     <header className="no-print relative overflow-hidden pb-10 pt-32 sm:pb-14 sm:pt-40">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-500/15"
+        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-400/10"
       />
       <div
         aria-hidden="true"

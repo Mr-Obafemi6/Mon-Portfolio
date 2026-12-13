@@ -14,6 +14,7 @@ import SectionHeading from '../components/SectionHeading'
 import ServiceIcon from '../components/ServiceIcon'
 import SocialLinks from '../components/SocialLinks'
 import TechIcon from '../components/TechIcon'
+import AddressMap from '../components/AddressMap'
 import { heroBadges, profile, services, stats, technologies } from '../data/site'
 import { projects } from '../data/projects'
 import { asset } from '../lib/assets'
@@ -33,7 +34,9 @@ const heroLogos = [
 
 export default function Home() {
   const [selected, setSelected] = useState(null)
+  const [mapOpen, setMapOpen] = useState(false)
   const closeModal = useCallback(() => setSelected(null), [])
+  const closeMap = useCallback(() => setMapOpen(false), [])
   const featured = projects.filter((project) => project.featured).slice(0, 3)
 
   usePageMeta(
@@ -47,7 +50,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-grid opacity-80 dark:opacity-60" />
           <div className="absolute inset-0 bg-dots opacity-40" />
-          <div className="absolute -left-24 top-1/3 h-80 w-80 animate-blob rounded-full bg-blue-400/25 blur-[90px] dark:bg-blue-500/20" />
+          <div className="absolute -left-24 top-1/3 h-80 w-80 animate-blob rounded-full bg-blue-400/25 blur-[90px] dark:bg-blue-400/12" />
           <div className="absolute -right-20 top-16 h-72 w-72 animate-blob rounded-full bg-cyan-300/25 blur-[90px] [animation-delay:4s] dark:bg-cyan-400/10" />
           <div className="absolute bottom-0 left-1/3 h-64 w-64 animate-blob rounded-full bg-indigo-400/20 blur-[90px] [animation-delay:8s] dark:bg-indigo-500/15" />
 
@@ -149,6 +152,15 @@ export default function Home() {
       </section>
 
       <section id="stats" className="relative z-10 mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <Reveal className="mb-5 flex flex-col items-center gap-2 text-center">
+          <button type="button" onClick={() => setMapOpen(true)} className={btn('primary', 'md')}>
+            <FiMapPin aria-hidden="true" />
+            Découvrir mon adresse
+          </button>
+          <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+            Lomé, Togo · carte satellite et relief 3D
+          </p>
+        </Reveal>
         <Reveal>
           <dl className="grid grid-cols-3 divide-x divide-gray-200/70 rounded-2xl glass p-5 text-center sm:p-7 dark:divide-white/10">
             {stats.map((stat) => (
@@ -277,6 +289,7 @@ export default function Home() {
       </section>
 
       <ProjectModal project={selected} onClose={closeModal} />
+      <AddressMap open={mapOpen} onClose={closeMap} />
     </>
   )
 }
