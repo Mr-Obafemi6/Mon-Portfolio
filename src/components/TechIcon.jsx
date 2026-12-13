@@ -2,7 +2,6 @@ import {
   DiBootstrap,
   DiCss3,
   DiGit,
-  DiGithubBadge,
   DiHtml5,
   DiJavascript1,
   DiLaravel,
@@ -10,10 +9,23 @@ import {
   DiPhp,
   DiPhotoshop,
   DiSymfony,
-  DiVisualstudio,
 } from 'react-icons/di'
-import { SiCplusplus, SiDiagramsdotnet, SiDocker, SiLaragon, SiPhpmyadmin, SiReact, SiSharp, SiTailwindcss, SiVite, SiXampp } from 'react-icons/si'
+import {
+  SiCplusplus,
+  SiDiagramsdotnet,
+  SiDocker,
+  SiGithub,
+  SiLaragon,
+  SiPhpmyadmin,
+  SiPwa,
+  SiReact,
+  SiSharp,
+  SiTailwindcss,
+  SiVite,
+  SiXampp,
+} from 'react-icons/si'
 import { TbBrandReactNative, TbDatabaseCog } from 'react-icons/tb'
+import { VscVscode } from 'react-icons/vsc'
 import { cn } from '../lib/styles'
 
 const icons = {
@@ -23,7 +35,7 @@ const icons = {
   php: DiPhp,
   mysql: DiMysql,
   git: DiGit,
-  github: DiGithubBadge,
+  github: SiGithub,
   docker: SiDocker,
   laravel: DiLaravel,
   symfony: DiSymfony,
@@ -37,38 +49,56 @@ const icons = {
   drawio: SiDiagramsdotnet,
   workbench: TbDatabaseCog,
   photoshop: DiPhotoshop,
-  vscode: DiVisualstudio,
+  vscode: VscVscode,
   cpp: SiCplusplus,
   csharp: SiSharp,
   vite: SiVite,
+  pwa: SiPwa,
 }
 
+/**
+ * Couleurs officielles des marques : [thème clair, thème sombre].
+ * La variante sombre éclaircit les logos trop foncés pour rester lisibles
+ * sur le fond nuit (GitHub, Symfony, CSS, MySQL…).
+ */
 const colors = {
-  html5: '#e34f26',
-  css3: '#1572b6',
-  javascript: '#d6b800',
-  php: '#777bb4',
-  mysql: '#4479a1',
-  git: '#f05032',
-  github: 'currentColor',
-  docker: '#2496ed',
-  laravel: '#ff2d20',
-  symfony: 'currentColor',
-  react: '#61dafb',
-  'react-native': '#61dafb',
-  bootstrap: '#7952b3',
-  tailwind: '#06b6d4',
-  laragon: '#0e83cd',
-  xampp: '#fb7a24',
-  phpmyadmin: '#6c78af',
-  drawio: '#f08705',
-  workbench: '#4479a1',
-  photoshop: '#31a8ff',
-  vscode: '#007acc',
-  cpp: '#00599c',
-  csharp: '#239120',
-  vite: '#646cff',
-  pwa: '#5a0fc8',
+  html5: ['#e34f26', '#f16529'],
+  css3: ['#1572b6', '#5aa7e0'],
+  javascript: ['#d6b800', '#f7df1e'],
+  php: ['#777bb4', '#a4a7e8'],
+  mysql: ['#4479a1', '#7fb2d1'],
+  git: ['#f05032', '#f4715a'],
+  github: ['#181717', '#f5f5f5'],
+  docker: ['#2496ed', '#4fb0f5'],
+  laravel: ['#ff2d20', '#ff6b5f'],
+  symfony: ['#000000', '#ffffff'],
+  react: ['#61dafb', '#61dafb'],
+  'react-native': ['#61dafb', '#61dafb'],
+  bootstrap: ['#7952b3', '#a98cd8'],
+  tailwind: ['#06b6d4', '#22d3ee'],
+  laragon: ['#0e83cd', '#4aaee8'],
+  xampp: ['#fb7a24', '#fb7a24'],
+  phpmyadmin: ['#6c78af', '#a3add8'],
+  drawio: ['#f08705', '#f6a63a'],
+  workbench: ['#4479a1', '#7fb2d1'],
+  photoshop: ['#31a8ff', '#31a8ff'],
+  vscode: ['#007acc', '#3796d6'],
+  cpp: ['#00599c', '#5b9fd6'],
+  csharp: ['#239120', '#6fbf73'],
+  vite: ['#646cff', '#9a9dff'],
+  pwa: ['#5a0fc8', '#a78bfa'],
+}
+
+/** Couleurs de marque exposées à l'extérieur (logo GitHub, WhatsApp…). */
+export const brandColors = Object.fromEntries(
+  Object.entries(colors).map(([key, [light, dark]]) => [key, { light, dark }]),
+)
+
+/** Variables CSS lues par `.brand-icon` (voir index.css) pour suivre le thème. */
+export function brandStyle(name) {
+  const pair = colors[name]
+  if (!pair) return undefined
+  return { '--brand': pair[0], '--brand-dark': pair[1] }
 }
 
 const monograms = {
@@ -78,7 +108,7 @@ const monograms = {
   pwa: 'PWA',
 }
 
-/** Icône d'une technologie, avec repli sous forme de monogramme. */
+/** Icône d'une technologie, dans sa vraie couleur de marque. */
 export default function TechIcon({ name, colored = false, className, style }) {
   const Icon = icons[name]
 
@@ -86,8 +116,8 @@ export default function TechIcon({ name, colored = false, className, style }) {
     return (
       <Icon
         aria-hidden="true"
-        className={cn('shrink-0', className)}
-        style={{ color: colored ? colors[name] ?? 'currentColor' : undefined, ...style }}
+        className={cn('shrink-0', colored && 'brand-icon', className)}
+        style={{ ...(colored ? brandStyle(name) : null), ...style }}
       />
     )
   }
@@ -97,9 +127,10 @@ export default function TechIcon({ name, colored = false, className, style }) {
       aria-hidden="true"
       className={cn(
         'inline-grid shrink-0 place-items-center rounded-[3px] text-[0.58em] font-black leading-none',
+        colored && 'brand-icon',
         className,
       )}
-      style={{ color: colored ? colors[name] ?? 'currentColor' : 'currentColor', ...style }}
+      style={{ ...(colored ? brandStyle(name) : null), ...style }}
     >
       {monograms[name] ?? '•'}
     </span>

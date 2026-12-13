@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { FaGithub } from 'react-icons/fa6'
 import { FiCalendar, FiExternalLink, FiFolder, FiX } from 'react-icons/fi'
+import { SiGithub } from 'react-icons/si'
 import { asset } from '../lib/assets'
 import { btn, cn } from '../lib/styles'
 import TechIcon from './TechIcon'
@@ -158,7 +158,7 @@ export default function ProjectModal({ project, onClose }) {
           <div className="mt-5 flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
               <span key={tag} className="tag">
-                <TechIcon name={tag} className="text-sm" />
+                <TechIcon name={tag} colored className="text-sm" />
                 {tagLabels[tag] ?? tag}
               </span>
             ))}
@@ -186,7 +186,7 @@ export default function ProjectModal({ project, onClose }) {
                 rel="noopener noreferrer"
                 className={btn('primary', 'md')}
               >
-                <FaGithub aria-hidden="true" />
+                <SiGithub aria-hidden="true" className="text-base" />
                 Voir le code source
               </a>
             )}

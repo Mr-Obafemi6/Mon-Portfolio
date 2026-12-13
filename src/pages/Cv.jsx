@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaGithub } from 'react-icons/fa6'
 import {
   FiArrowLeft,
   FiDownload,
@@ -15,6 +14,7 @@ import {
 } from 'react-icons/fi'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
+import TechIcon from '../components/TechIcon'
 import { learning, profile, technologies, tools } from '../data/site'
 import { projects } from '../data/projects'
 import { asset } from '../lib/assets'
@@ -121,7 +121,7 @@ export default function Cv() {
                     {profile.location}
                   </li>
                   <li className="inline-flex items-center gap-1.5">
-                    <FaGithub aria-hidden="true" className="text-blue-600 dark:text-blue-400" />
+                    <TechIcon name="github" colored className="text-base" />
                     <a
                       href={profile.github}
                       target="_blank"

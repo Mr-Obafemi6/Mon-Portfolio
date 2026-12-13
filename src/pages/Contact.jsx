@@ -12,7 +12,7 @@ import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import SocialLinks from '../components/SocialLinks'
 import { emailjs, profile } from '../data/site'
-import { fieldClass, labelClass } from '../lib/styles'
+import { fieldClass, labelClass, cn } from '../lib/styles'
 import { usePageMeta } from '../lib/usePageMeta'
 
 const contactItems = [
@@ -33,6 +33,7 @@ const contactItems = [
     value: profile.phoneAlt,
     href: `https://wa.me/${profile.phoneAltRaw.replace(/\D/g, '')}`,
     icon: FaWhatsapp,
+    brand: '#25d366',
   },
   {
     label: 'Localisation',
@@ -121,7 +122,18 @@ export default function Contact() {
                 const Icon = item.icon
                 const content = (
                   <>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-lg text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                    <span
+                      className={cn(
+                        'grid h-10 w-10 shrink-0 place-items-center rounded-xl text-lg',
+                        !item.brand &&
+                          'bg-blue-600/10 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300',
+                      )}
+                      style={
+                        item.brand
+                          ? { backgroundColor: `${item.brand}1f`, color: item.brand }
+                          : undefined
+                      }
+                    >
                       <Icon aria-hidden="true" />
                     </span>
                     <span>

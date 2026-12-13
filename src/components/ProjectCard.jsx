@@ -1,4 +1,3 @@
-import { FaGithub } from 'react-icons/fa6'
 import { FiCalendar, FiExternalLink, FiEye } from 'react-icons/fi'
 import { asset } from '../lib/assets'
 import { btn, cn } from '../lib/styles'
@@ -56,7 +55,7 @@ export default function ProjectCard({ project, onDetails, className }) {
         <div className="mt-4 flex flex-wrap gap-1.5">
           {visibleTags.map((tag) => (
             <span key={tag} className="tag">
-              <TechIcon name={tag} className="text-sm" />
+              <TechIcon name={tag} colored className="text-sm" />
               {tagLabel(tag)}
             </span>
           ))}
@@ -97,7 +96,7 @@ export default function ProjectCard({ project, onDetails, className }) {
                 title="Code source"
                 className={btn('ghost', 'icon')}
               >
-                <FaGithub aria-hidden="true" className="text-base" />
+                <TechIcon name="github" colored className="text-base" />
               </a>
             )}
           </div>

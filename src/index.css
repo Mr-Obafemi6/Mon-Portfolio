@@ -449,6 +449,15 @@
     display: none !important;
   }
 
+  /* --- Logos de marque : couleur réelle, variante adaptée au thème --- */
+  .brand-icon {
+    color: var(--brand, currentColor);
+  }
+
+  [data-theme="dark"] .brand-icon {
+    color: var(--brand-dark, var(--brand, currentColor));
+  }
+
   /* --- Bibliothèque « Mon apprentissage » --- */
   .doc-body {
     display: flex;
